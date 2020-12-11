@@ -13,3 +13,4 @@ To share the host file system with Qemu, following components need to build:
 1. Please check if VirtioFS and the VirtioFS daemon are activated
 1. Build Qemu: `make -j 4`
 1. Install Qemu: `make install`
+1. Start VirtioFS daemon and export the current working directory to the guest: `virtiofsd --thread-pool-size=1 --socket-path=/tmp/vhostqemu -o source=$(pwd)&`
