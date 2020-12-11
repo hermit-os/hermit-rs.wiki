@@ -5,7 +5,7 @@ To share the host file system with Qemu, following components need to build:
 
 ## Building Qemu with virtue-fs support
 
-1. Download source code with VirtioFS support: `wget https://download.qemu.org/qemu-5.2.0.tar.xz`
+1. Download Qemu source code with VirtioFS support: `wget https://download.qemu.org/qemu-5.2.0.tar.xz`
 1. Extract source code: `tar xvJf qemu-5.2.0.tar.xz`
 1. `cd qemu-5.2.0`
 1. `mkdir build && cd build`
