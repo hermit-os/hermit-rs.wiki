@@ -1,6 +1,4 @@
-To share the host file system with Qemu, following components need to build:
-
-* QEMU with VirtioFS support and the VirtioFS daemon (virtiofsd)
+To share the host file system with Qemu, [QEMU with VirtioFS support](https://virtio-fs.gitlab.io) is required.
 
 ## Building Qemu with VirtioFS support
 
@@ -19,3 +17,5 @@ To share the host file system with Qemu, following components need to build:
 1. Start VirtioFS daemon and export the current working directory to the guest: `sudo virtiofsd --thread-pool-size=1 --socket-path=/tmp/vhostqemu -o source=/tmp/guestfs --daemonize &`
 1. Give non-root-users access to the socket: `sudo chmod 777 /tmp/vhostqemu`
 1. Start demo application: `qemu-system-x86_64 -enable-kvm -cpu host -display none -smp 1 -m 256M -serial stdio -kernel loader/target/x86_64-unknown-hermit-loader/debug/rusty-loader -initrd target/x86_64-unknown-hermit/debug/rusty_demo -chardev socket,id=char0,path=/tmp/vhostqemu -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=root -object memory-backend-file,id=mem,size=256M,mem-path=/dev/shm,share=on -numa node,memdev=mem`
+
+These commands mount the host directory `/tmp/guestfs` in the guest as `/root`. Per default `/root` is the working directory of the unikernel. At compile time, the working directory can be defined by setting the environment variable `HERMIT_WD`.
