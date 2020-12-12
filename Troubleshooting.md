@@ -9,3 +9,4 @@ Otherwise, the linker can be replaced by *lld* as follows:
 
 ```sh
 RUSTFLAGS="-C linker=lld" cargo build -Z build-std=std,core,alloc,panic_abort --target x86_64-unknown-hermit
+```
