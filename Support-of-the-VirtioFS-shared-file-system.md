@@ -7,7 +7,7 @@ To share the host file system with Qemu, [QEMU with VirtioFS support](https://vi
 1. Switch to the branch with VirtioFS and DAX support: `git checkout qemu5.0-virtiofs-dax` 
 1. `mkdir build && cd build`
 1. Configure source code: `../configure --prefix=$PATH_TO_INSTALL_DIRECTORY --target-list=x86_64-softmmu`
-1. Please check if VirtioFS and the VirtioFS daemon are activated
+1. Please check if VirtioFS support is activated
 1. Build Qemu: `make -j 4`
 1. Install Qemu: `make install`
 
