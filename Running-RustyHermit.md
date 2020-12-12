@@ -1,6 +1,6 @@
 RustyHermit binaries can be run on either uhyve or qemu.
 
-# Using uhyve as Hypervisor
+## Using uhyve as Hypervisor
 
 RustyHermit can run within our own hypervisor [*uhyve*](https://github.com/hermitcore/uhyve) , which requires [KVM](https://www.linux-kvm.org/) to create a virtual machine.
 Please install the hypervisor as follows:
@@ -17,7 +17,7 @@ uhyve target/x86_64-unknown-hermit/debug/hello_world
 
 More details can be found in the [uhyve README](https://github.com/hermitcore/uhyve).
 
-# Using Qemu as Hypervisor
+## Using Qemu as Hypervisor
 
 It is also possible to run RustyHermit within [Qemu](https://www.qemu.org).
 RustyHermit produces 64-bit binaries, but Qemu's x86 emulation cannot boot them directly.
