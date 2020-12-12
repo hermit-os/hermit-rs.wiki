@@ -1,9 +1,8 @@
 To share the host file system with Qemu, following components need to build:
 
-* A QEMU with virtio-fs support
-* The example virtio-fs daemon (virtiofsd)
+* A QEMU with VirtioFS and the VirtioFS daemon (virtiofsd)
 
-## Building Qemu with virtue-fs support
+## Building Qemu with VirtioFS support
 
 1. Download Qemu source code with VirtioFS support: `wget https://download.qemu.org/qemu-5.2.0.tar.xz`
 1. Extract source code: `tar xvJf qemu-5.2.0.tar.xz`
@@ -13,6 +12,9 @@ To share the host file system with Qemu, following components need to build:
 1. Please check if VirtioFS and the VirtioFS daemon are activated
 1. Build Qemu: `make -j 4`
 1. Install Qemu: `make install`
+
+## Enabling VirtioFS support
+
 1. Start VirtioFS daemon and export the current working directory to the guest: `sudo virtiofsd --thread-pool-size=1 --socket-path=/tmp/vhostqemu -o source=/tmp/test --daemonize &`
 1. Give non-root-users access to the socket: `sudo chmod 777 /tmp/vhostqemu`
 1. Start demo application: `qemu-system-x86_64 -enable-kvm -cpu host -display none -smp 1 -m 256M -serial stdio -kernel loader/target/x86_64-unknown-hermit-loader/debug/rusty-loader -initrd target/x86_64-unknown-hermit/debug/rusty_demo -chardev socket,id=char0,path=/tmp/vhostqemu -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=myfs -object memory-backend-file,id=mem,size=256M,mem-path=/dev/shm,share=on -numa node,memdev=mem`
