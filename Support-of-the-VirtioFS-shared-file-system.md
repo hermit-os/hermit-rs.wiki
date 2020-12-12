@@ -1,6 +1,6 @@
 To share the host file system with Qemu, following components need to build:
 
-* A QEMU with VirtioFS and the VirtioFS daemon (virtiofsd)
+* QEMU with VirtioFS support and the VirtioFS daemon (virtiofsd)
 
 ## Building Qemu with VirtioFS support
 
