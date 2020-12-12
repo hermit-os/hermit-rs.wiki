@@ -1,6 +1,6 @@
 You are not happy with `Hello World` yet?
 
-# Using common cargo commands to build and run RustyHermit applications
+## Using common cargo commands to build and run RustyHermit applications
 
 If the configuration file `.cargo/config` is created in the project folder as follows, it is possible to build RustyHermit with common _cargo_ commands.
 
@@ -20,7 +20,7 @@ Now, the default target is defined as `x86_64-unknown-hermit`, which represents 
 The default runner for RustyHermit application is defined as _uhyve_.
 Consequently, the command `cargo run --bin rusty_demo` builds a RustyHermit application and start it within in uhyve. 
 
-# Link Time Optimization (LTO)
+## Link Time Optimization (LTO)
 To enable *Link Time Optimization* (LTO), please extend the release configuration in *Cargo.toml* as follows:
 
 ```toml
@@ -37,7 +37,7 @@ In this case, the release version have to build as follows:
 RUSTFLAGS="-Clinker-plugin-lto" cargo build -Z build-std=std,core,alloc,panic_abort --target x86_64-unknown-hermit --release
 ```
 
-# Controlling kernel message verbosity
+## Controlling kernel message verbosity
 
 RustyHermit uses the lightweight logging crate [log](https://github.com/rust-lang/log) to print kernel messages.
 If the environment variable `HERMIT_LOG_LEVEL_FILTER` is set at compile time to a string matching the name of a [LevelFilter](https://docs.rs/log/0.4.8/log/enum.LevelFilter.html), then that value is used for the LevelFilter.
@@ -49,7 +49,7 @@ For instance, the following command build RustyHermit with debug messages:
 $ HERMIT_LOG_LEVEL_FILTER=Debug cargo build -Z build-std=std,core,alloc,panic_abort --target x86_64-unknown-hermit
 ```
 
-# Network support
+## Network support
 
 To enable an ethernet device, we have to setup a tap device on the
 host system. For instance, the following command establish the tap device
@@ -94,11 +94,11 @@ $ qemu-system-x86_64 -cpu qemu64,apic,fsgsbase,rdtscp,xsave,fxsr \
         -device virtio-net-pci,netdev=net0,disable-legacy=on
 ```
 
-# Using VirtioFS to share a file system (only required when using QEMU)
+## Using VirtioFS to share a file system (only required when using QEMU)
 
 It is possible to share the host file system with RustyHermit when using Qemu, but you must use [QEMU with VirtioFS support](https://virtio-fs.gitlab.io) to do this.
 
-## Building Qemu with VirtioFS support
+### Building Qemu with VirtioFS support
 
 1. Download the source code from the VirtioFS project: `git clone https://gitlab.com/virtio-fs/qemu.git`
 1. `cd qemu`
@@ -109,7 +109,7 @@ It is possible to share the host file system with RustyHermit when using Qemu, b
 1. Build Qemu: `make -j 4`
 1. Install Qemu: `make install`
 
-## Run Unikernel with VirtioFS support
+### Run Unikernel with VirtioFS support
 
 1. Prepare a filesystem for the guest. For instance, create a directory within `/tmp`, which will serve as the mountable directory within the guest, e.g. execute `mkdir /tmp/guestfs`
 1. Start the VirtioFS daemon and export the current working directory to the guest: `sudo virtiofsd --thread-pool-size=1 --socket-path=/tmp/vhostqemu -o source=/tmp/guestfs --daemonize &`
@@ -120,7 +120,7 @@ These commands mount the host directory `/tmp/guestfs` in the guest as `/root`. 
 
 **Note:** The demo application will try to read `/etc/hostname`, which still fails because the directory `etc` isn't mounted within the quest.
 
-## Enabling DAX support
+### Enabling DAX support
 
 DAX mapping allows RustyHermit direct access to file content from the host file cache.
 
