@@ -1,5 +1,25 @@
 You are not happy with `Hello World` yet?
 
+# Using common cargo commands to build and run RustyHermit applications
+
+If the configuration file `.cargo/config` is created in the project folder as follows, it is possible to build RustyHermit with common _cargo_ commands.
+
+```toml
+[unstable]
+build-std = ["std", "core", "alloc", "panic_abort"]
+build-std-features = ["compiler-builtins-mem", "compiler-builtins-asm"]
+
+[build]
+target = "x86_64-unknown-hermit"
+
+[target.x86_64-unknown-hermit]
+runner = "uhyve -v"
+```
+
+Now, the default target is defined as `x86_64-unknown-hermit`, which represents RustyHermit.
+The default runner for RustyHermit application is defined as _uhyve_.
+Consequently, the command `cargo run --bin rusty_demo` builds a RustyHermit application and start it within in uhyve. 
+
 # Link Time Optimization (LTO)
 To enable *Link Time Optimization* (LTO), please extend the release configuration in *Cargo.toml* as follows:
 
