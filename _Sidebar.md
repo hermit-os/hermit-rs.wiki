@@ -3,3 +3,4 @@
 * [Prerequisites](https://github.com/hermitcore/rusty-hermit/wiki/Prerequisites)
 * [Building your own applications](https://github.com/hermitcore/rusty-hermit/wiki/Building-your-own-applications)
 * [Running RustyHermit](https://github.com/hermitcore/rusty-hermit/wiki/Running-RustyHermit)
+* [Advanced Configuration Features](https://github.com/hermitcore/rusty-hermit/wiki/Advanced-Configuration-Features)
