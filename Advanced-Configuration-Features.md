@@ -51,7 +51,9 @@ $ HERMIT_LOG_LEVEL_FILTER=Debug cargo build -Z build-std=std,core,alloc,panic_ab
 
 ## Network support
 
-To enable an ethernet device, we have to setup a tap device on the
+### By a persistent tap interface 
+
+One option to enable ethernet support is to setup a tap device on the
 host system. For instance, the following command establish the tap device
 `tap10` on Linux:
 
@@ -92,6 +94,37 @@ $ qemu-system-x86_64 -cpu qemu64,apic,fsgsbase,rdtscp,xsave,fxsr \
         -initrd path_to_app/app \
         -netdev tap,id=net0,ifname=tap10,script=no,downscript=no,vhost=on \
         -device virtio-net-pci,netdev=net0,disable-legacy=on
+```
+
+### DHCP support
+
+If DHCP support is required, the support must be activated in `hermit-sys`.
+Add the feature `smoltcp` and `dhcpv4` in the file `Cargo.toml`.
+This includes the network stack [smoltcp](https://github.com/smoltcp-rs/smoltcp) and enables DHCPv4 support.
+```toml
+# Cargo.toml
+
+[target.'cfg(target_os = "hermit")'.dependencies]
+hermit-sys = "0.1.*"
+default-features = false
+features = ["smoltcp", "dhcpv4"]
+```
+
+In this case, the usage of Qemu's user networking is possible.
+For the example, the small [example web server](https://github.com/hermitcore/rusty-hermit/tree/master/examples/httpd) can be started with following command:
+```sh
+$ qemu-system-x86_64 -smp 1 -m 256M -kernel lpath_to_loader/rusty-loader -initrd path_to_hhtpd/httpd -display none -serial stdio -netdev user,id=u1,hostfwd=tcp::9975-:9975 -device rtl8139,netdev=u1 --enable-kvm -cpu host
+```
+
+In case of the usage of Qemu's user networking, the network interface *RTL 8139* must be used.
+The command already open with *hostfwd=tcp::9975-:9975* the port of the web server.
+In this case, Qemu is listening on the local port 9975 and forward all requests to the guest server, which is also listening at port 9975.
+
+By adding `-object filter-dump,id=f1,netdev=u1,file=dump.dat` to the command line, the network traffic can be captured and stored in the file *dump.dat*.
+Afterwards, the traffic can be analyzed by [Wirehshark](https://www.wireshark.org).
+For instance, the following command dump the network traffic in a readable text form.
+```sh
+tshark -r ./dump.dat
 ```
 
 ## Using VirtioFS to share a file system (only required when using QEMU)
