@@ -9,7 +9,7 @@ Typically KubeVirt uses Qemu as hypervisor. To run a small web server, a boot im
 * Installing the boot loader [grub](https://www.gnu.org/software/grub/): `grub-install --root-directory=/mnt --locales= --themes= --fonts= --no-floppy --modules="normal part_msdos ext2 multiboot biosdisk" loop0`
 * Copy the RustyHermit application to the boot directory of the disk: `cp target/x86_64-unknown-hermit/release/httpd /mnt/boot/`
 * Copy the boot loader to the boot directory: `cp loader/target/x86_64-unknown-hermit-loader/release/rusty-loader /mnt/boot/loader`
-* Creation of a grub configuration file at `/mnt/boot/grub/grub.cfg` as following content:
+* Creation of a grub configuration file at `/mnt/boot/grub/grub.cfg` with following content:
 
 >     default=0
 >     timeout=0
