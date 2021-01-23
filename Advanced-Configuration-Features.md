@@ -3,6 +3,8 @@
 The library operating system *RustyHernit* provides following features, which can be configured implicitly by the configuration of `hermit-sys`:
 
 * `smp`: By selecting the `smp` feature, the kernel is able to run on a symmetric multiprocessing system, otherwise it is only working on a single-processor system.
+* `pci`: Enable the support of PCI device. This feature must be enabled, if the library operating system is running on Qemu.
+* `acpi`: By selecting the `acpi` feature, basic [ACPI](https://en.wikipedia.org/wiki/Advanced_Configuration_and_Power_Interface) will be activated.
 * `fsgsbase`: [FSGSBASE](https://software.intel.com/security-software-guidance/best-practices/guidance-enabling-fsgsbase) is an Intel Architecture extension that allows applications to directly write to the FS / GS segment registers. This allows fast switching to different threads in RustyHermit. Please select `fsgsbase` to improve the performance if the processor provides this extension.
 * `vga`: By selecting the `via` feature, the kernel uses also a video graphic card to show the results.
 * `smoltcp`: The TCP/IP stack [smoltcp](https://github.com/smoltcp-rs/smoltcp) will be integrated if the feature `smoltcp` will be selected.
@@ -14,7 +16,7 @@ For instance, the following configuration of `hermit-sys` activates the TCP/IP s
 features = ["smoltcp", "dhcpv4"]
 ```
 
-By default, only `smp` is activated.
+By default, only `smp`, `pci` and `acpi` is activated.
 
 ## Using common cargo commands to build and run RustyHermit applications
 
