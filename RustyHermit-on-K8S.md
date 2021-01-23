@@ -26,3 +26,55 @@ Typically KubeVirt uses Qemu as hypervisor and a boot image for Qemu must be cre
 * Unmount virtual disk: `umount /mnt`
 * Detach loop device: `kpartx -d disk.img`
 * Convert disk image to the qcow2 format: `qemu-img convert -f raw -O qcow2 disk.img disk.qcow2`
+
+This disk image must be provided to all containers, which are orchestrated by K8S.
+The easiest way to it, is the usage of a container registry.
+KubeVirt provides a [standardized base wrapper container image](https://github.com/kubevirt/kubevirt/blob/master/docs/container-register-disks.md) that serves up a user provided virtual disk.
+Thus, the virtual disk image must be pushed into the container registry.
+The base wrapper container will serve up any virtual disk placed in the `/disk` directory as a block device consumable of the VM.
+
+To create a container registry, the following Dockerfile must be creates:
+
+> FROM scratch
+> ADD disk.qcow2 /disk/
+
+`disk.qcow2` represents the path to the disk image, which is created due the previous steps.
+With the `docker build -f Dockerfile .`, the container will be created and must be uploaded to your container registry.
+The uploaded process depends on the preferred container registry.
+
+To register a service as K8S, the following sketch of a K8S configuration file can be used.
+In principle, the file specifies the virtual machine and at which port a service is listening.
+The last line specifies the path to the container registry and must be replaced by the path to the preferred registry.
+
+> apiVersion: kubevirt.io/v1alpha3
+> kind: VirtualMachineInstance
+> metadata:
+>  name: httpd
+> spec:
+>  terminationGracePeriodSeconds: 0
+>  domain:
+>    cpu:
+>      cores: 1
+>      model: qemu64
+>    resources:
+>      requests:
+>        memory: 64M
+>    devices:
+>      disks:
+>      - name: containerdisk
+>        disk: {}
+>      interfaces:
+>      - name: default
+>        bridge: {} # connect through a bridge
+>        model: rtl8139
+>        ports:
+>        - name: http
+>          port: 9975
+>          protocol: TCP
+>  networks:
+>  - name: default
+>    pod: {}
+>  volumes:
+>  - name: containerdisk
+>    containerDisk:
+>      image: url_to_the_container_registry:latest
