@@ -4,4 +4,5 @@
 * [Building your own applications](https://github.com/hermitcore/rusty-hermit/wiki/Building-your-own-applications)
 * [Running RustyHermit](https://github.com/hermitcore/rusty-hermit/wiki/Running-RustyHermit)
 * [Advanced Configuration Features](https://github.com/hermitcore/rusty-hermit/wiki/Advanced-Configuration-Features)
+* [RustyHermit on K8S](RustyHermit on K8S)
 * [Toubleshooting](https://github.com/hermitcore/rusty-hermit/wiki/Troubleshooting)
