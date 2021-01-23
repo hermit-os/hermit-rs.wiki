@@ -1,5 +1,9 @@
-With the support of [KubeVirt](https://kubevirt.io), RustyHermit is able on [Kubernetes](https://kubernetes.io), also known as K8S.
-Typically KubeVirt uses Qemu as hypervisor. To run a small web server, a boot image must be created. The following steps are necessary for this:
+With the support of [KubeVirt](https://kubevirt.io), RustyHermit is able to run on [Kubernetes](https://kubernetes.io), also known as K8S.
+The following steps show how to deploy our [small web server](https://github.com/hermitcore/rusty-hermit/tree/master/examples/httpd) on a K8S cluster.
+
+At first, we have to build the server. The support of DHCP must be activated and also the activation of VGA is useful to debug log messages. Consequently, `httpd` should be created with the command `cargo build --manifest-path examples/httpd/Cargo.toml --no-default-features --features pci,acpi,smoltcp,vga,dhcpv4`.
+
+Typically KubeVirt uses Qemu as hypervisor and a boot image for Qemu must be created.
 
 * Creation of a file, which will represent the virtual disk. With the command `dd if=/dev/zero of=disk.img bs=1k count=1M`, a file will be created, which represents a disk with a size of 1GB.
 * Boot partition creation: `echo ',,,*;' | sfdisk disk.img`
