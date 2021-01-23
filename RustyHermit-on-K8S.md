@@ -33,7 +33,7 @@ KubeVirt provides a [standardized base wrapper container image](https://github.c
 Thus, the virtual disk image must be pushed into the container registry.
 The base wrapper container will serve up any virtual disk placed in the `/disk` directory as a block device consumable of the VM.
 
-To create a container registry, the following Dockerfile must be creates:
+To create a container registry, the following Dockerfile must be created:
 
 ```dockerfile
 FROM scratch
@@ -41,11 +41,11 @@ ADD disk.qcow2 /disk/
 ```
 
 `disk.qcow2` represents the path to the disk image, which is created due the previous steps.
-With the `docker build -f Dockerfile .`, the container will be created and must be uploaded to your container registry.
+With the command `docker build -f Dockerfile .`, the container will be created and must be uploaded to the container registry.
 The uploaded process depends on the preferred container registry.
 
 To register a service as K8S, the following sketch of a K8S configuration file can be used.
-In principle, the file specifies the virtual machine and at which port a service is listening.
+In principle, the file specifies the virtual machine and a port, where the service is listening.
 The last line specifies the path to the container registry and must be replaced by the path to the preferred registry.
 
 ```yaml
@@ -83,5 +83,5 @@ metadata:
        image: url_to_the_container_registry:latest
 ```
 
-If you want to see a real-life example, take a look at the configuration to [GitLab CI Pipeline](https://github.com/hermitcore/rusty-hermit/blob/master/.gitlab-ci.yml), which builds the container disk and deploys the service with the configuration file [httpd.yml](https://github.com/hermitcore/rusty-hermit/blob/master/k8s/httpd.yml).
+If you want to see a real-life example, take a look at the configuration of the [GitLab CI Pipeline](https://github.com/hermitcore/rusty-hermit/blob/master/.gitlab-ci.yml), which builds the container disk and deploys the service with the configuration file [httpd.yml](https://github.com/hermitcore/rusty-hermit/blob/master/k8s/httpd.yml).
 The simple demo server is available at [https://rusty-hermit.k8s.eonerc.rwth-aachen.de](https://rusty-hermit.k8s.eonerc.rwth-aachen.de).
