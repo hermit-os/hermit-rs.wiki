@@ -2,17 +2,19 @@
 
 The library operating system *RustyHernit* provides following features, which can be configured implicitly by the configuration of `hermit-sys`:
 
-* `smp`: By selecting the `smp` feature, the kernel is able to run on a symmetric multiprocessing system, otherwise it is only working on a single-processor systems.
-* `fsgsbase`: [FSGSBASE](https://software.intel.com/security-software-guidance/best-practices/guidance-enabling-fsgsbase) is an Intel Architecture extension that allows applications to directly write to the FS / GS segment registers. This allows fast switching to different threads in user applications. Please select `fsgsbase` to improve the performance if the processor is has such an extension.
-* vga: By selecting the `via` feature, the kernel uses also a video graphic card to show the results.
-* smoltcp: The TCP/IP stack [https://github.com/smoltcp-rs/smoltcp] will be integrated if the feature `smoltcp` will be selected.
-* dhcpv4: Per default, DHCPv4 isn't supported. If the feature will be selected, RustyHermit is able to integrate a DHCPv4 client.
+* `smp`: By selecting the `smp` feature, the kernel is able to run on a symmetric multiprocessing system, otherwise it is only working on a single-processor system.
+* `fsgsbase`: [FSGSBASE](https://software.intel.com/security-software-guidance/best-practices/guidance-enabling-fsgsbase) is an Intel Architecture extension that allows applications to directly write to the FS / GS segment registers. This allows fast switching to different threads in RustyHermit. Please select `fsgsbase` to improve the performance if the processor provides this extension.
+* `vga`: By selecting the `via` feature, the kernel uses also a video graphic card to show the results.
+* `smoltcp`: The TCP/IP stack [smoltcp](https://github.com/smoltcp-rs/smoltcp) will be integrated if the feature `smoltcp` will be selected.
+* `dhcpv4`: Per default, DHCPv4 isn't supported. If the features `dhcpv4` and `smoltcp` will be selected, RustyHermit is able to use smoltcp's DHCPv4 client.
 
 For instance, the following configuration of `hermit-sys` activates the TCP/IP stack with DHCPv4 support:
 ```toml
 [target.'cfg(all(any(target_arch = "x86_64", target_arch = "aarch64"), target_os = "hermit"))'.dependencies.hermit-sys]
 features = ["smoltcp", "dhcpv4"]
 ```
+
+By default, only `smp` is activated.
 
 ## Using common cargo commands to build and run RustyHermit applications
 
