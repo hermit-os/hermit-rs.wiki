@@ -5,11 +5,11 @@ At first, we have to build the server. The support of DHCP must be activated and
 
 Typically KubeVirt uses Qemu as hypervisor and a boot image for Qemu must be created.
 
-* Creation of a file, which will represent the virtual disk. With the command `dd if=/dev/zero of=disk.img bs=1k count=1M`, a file will be created, which represents a disk with a size of 1GB.
-* Boot partition creation: `echo ',,,*;' | sfdisk disk.img`
-* Formating of virtual disk: `mkfs.ext2 -F -E offset=1048576 disk.img`
+* Creation of a file, which will represent the virtual disk. With the command `dd if=/dev/zero of=disk.img bs=1k count=1M`, a file will be created with a size of 1GB.
+* Creation of a boot partition: `echo ',,,*;' | sfdisk disk.img`
+* Formating of the virtual disk: `mkfs.ext2 -F -E offset=1048576 disk.img`
 * Create device maps from partition tables: `kpartx -a -v disk.img`
-* `kpartx` creates typically the device `/dev/loop0`. If `loop0` is already in use, `kpartx` is able to use another number. This depends on your local system. After the creation of the loop device, the device is mount able by `mount /dev/mapper/${LOOP_NAME}p1 /mnt/`
+* `kpartx` creates typically the device `/dev/loop0`. If `loop0` is already in use, `kpartx` is able to use another number. This depends on your local system. After the creation of the loop device, the device is mountable by `mount /dev/mapper/loop0p1 /mnt/`
 * Installing the boot loader [grub](https://www.gnu.org/software/grub/): `grub-install --root-directory=/mnt --locales= --themes= --fonts= --no-floppy --modules="normal part_msdos ext2 multiboot biosdisk" loop0`
 * Copy the RustyHermit application to the boot directory of the disk: `cp target/x86_64-unknown-hermit/release/httpd /mnt/boot/`
 * Copy the boot loader to the boot directory: `cp loader/target/x86_64-unknown-hermit-loader/release/rusty-loader /mnt/boot/loader`
