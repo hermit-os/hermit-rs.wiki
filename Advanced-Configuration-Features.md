@@ -4,19 +4,20 @@ The library operating system *RustyHernit* provides following features, which ca
 
 * `smp`: By selecting the `smp` feature, the kernel is able to run on a symmetric multiprocessing system, otherwise it is only working on a single-processor system.
 * `pci`: Enable the support of PCI device. This feature must be enabled, if the library operating system is running on Qemu.
+* `pci-ids`: Enable the support of readable PCI IDs, which produce readable debug messages.
 * `acpi`: By selecting the `acpi` feature, basic [ACPI](https://en.wikipedia.org/wiki/Advanced_Configuration_and_Power_Interface) will be activated.
 * `fsgsbase`: [FSGSBASE](https://software.intel.com/security-software-guidance/best-practices/guidance-enabling-fsgsbase) is an Intel Architecture extension that allows applications to directly write to the FS / GS segment registers. This allows fast switching to different threads in RustyHermit. Please select `fsgsbase` to improve the performance if the processor provides this extension.
 * `vga`: By selecting the `via` feature, the kernel uses also a video graphic card to show the results.
-* `smoltcp`: The TCP/IP stack [smoltcp](https://github.com/smoltcp-rs/smoltcp) will be integrated if the feature `smoltcp` will be selected.
+* `tcp`: The TCP/IP stack [smoltcp](https://github.com/smoltcp-rs/smoltcp) will be integrated if the feature `smoltcp` will be selected.
 * `dhcpv4`: Per default, DHCPv4 isn't supported. If the features `dhcpv4` and `smoltcp` will be selected, RustyHermit is able to use smoltcp's DHCPv4 client.
 
-For instance, the following configuration of `hermit-sys` activates the TCP/IP stack with DHCPv4 support:
+For instance, the following configuration of `hermit-sys` activates the TCP/IP stack with DHCPv4 support for PCI-based architecture:
 ```toml
 [target.'cfg(all(any(target_arch = "x86_64", target_arch = "aarch64"), target_os = "hermit"))'.dependencies.hermit-sys]
-features = ["smoltcp", "dhcpv4"]
+features = ["pci", "tcp", "dhcpv4"]
 ```
 
-By default, only `smp`, `pci` and `acpi` is activated.
+By default, only `smp`, `fsgsbase`, `pci`, `pci-ids` and `acpi` is activated.
 
 ## Using common cargo commands to build and run RustyHermit applications
 
@@ -70,9 +71,9 @@ Add the feature `smoltcp` in the `Cargo.toml`. This includes the network stack [
 # Cargo.toml
 
 [target.'cfg(target_os = "hermit")'.dependencies]
-hermit-sys = "0.1.*"
+hermit-sys = "0.2.*"
 default-features = false
-features = ["smoltcp"]
+features = ["pci","tcp"]
 ```
 
 Per default, RustyHermit's network interface uses `10.0.5.3` as IP address, `10.0.5.1`
@@ -91,6 +92,7 @@ To use it, you have to start RustyHermit in Qemu with following command:
 ```bash
 $ qemu-system-x86_64 -cpu qemu64,apic,fsgsbase,rdtscp,xsave,fxsr \
         -enable-kvm -display none -smp 1 -m 1G -serial stdio \
+        -device isa-debug-exit,iobase=0xf4,iosize=0x04 \
         -kernel path_to_loader/rusty-loader \
         -initrd path_to_app/app \
         -netdev tap,id=net0,ifname=tap10,script=no,downscript=no,vhost=on \
@@ -106,15 +108,15 @@ This includes the network stack [smoltcp](https://github.com/smoltcp-rs/smoltcp)
 # Cargo.toml
 
 [target.'cfg(target_os = "hermit")'.dependencies]
-hermit-sys = "0.1.*"
+hermit-sys = "0.2.*"
 default-features = false
-features = ["smoltcp", "dhcpv4"]
+features = ["pci", "tcp", "dhcpv4"]
 ```
 
 In this case, the usage of Qemu's user networking is possible.
 For the example, the small [example web server](https://github.com/hermitcore/rusty-hermit/tree/master/examples/httpd) can be started with following command:
 ```sh
-$ qemu-system-x86_64 -smp 1 -m 256M -kernel lpath_to_loader/rusty-loader -initrd path_to_hhtpd/httpd -display none -serial stdio -netdev user,id=u1,hostfwd=tcp::9975-:9975 -device rtl8139,netdev=u1 --enable-kvm -cpu host
+$ qemu-system-x86_64 -smp 1 -m 256M -device isa-debug-exit,iobase=0xf4,iosize=0x04 -kernel lpath_to_loader/rusty-loader -initrd path_to_hhtpd/httpd -display none -serial stdio -netdev user,id=u1,hostfwd=tcp::9975-:9975 -device rtl8139,netdev=u1 --enable-kvm -cpu host
 ```
 
 In case of the usage of Qemu's user networking, the network interface *RTL 8139* must be used.
