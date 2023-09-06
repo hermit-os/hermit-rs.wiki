@@ -132,25 +132,42 @@ tshark -r ./dump.dat
 
 ## Using VirtioFS to share a file system (only required when using QEMU)
 
-It is possible to share the host file system with RustyHermit when using Qemu, but you must use [QEMU with VirtioFS support](https://virtio-fs.gitlab.io) to do this. 
+It is possible to share the host file system with RustyHermit when using Qemu, but you must use [QEMU with VirtioFS support](https://virtio-fs.gitlab.io) to do this.
 
 Now, we use [virtiofsd](https://gitlab.com/virtio-fs/virtiofsd), the virtio-fs vhost-user device daemon written in Rust.
 
-### Building virtiofsd 
+### Building virtiofsd
 
 1. Install dependencies: The virtiofsd project depends on [libcap-ng](https://people.redhat.com/sgrubb/libcap-ng/) and [libseccomp](https://github.com/seccomp/libseccomp). Install these dependencies either by building them from their sources, or by installing the packages from package manager: `dnf install libcap-ng-devel libseccomp-devel` on Fedora/CentOS/RHEL or `apt install libcap-ng-dev libseccomp-dev` on Debian/Ubuntu.
 2. Download the source code from the virtiofsd project: `git clone https://gitlab.com/virtio-fs/virtiofsd.git`
 3. `cd virtiofsd`
 4. Compile virtiofsd using [cargo](https://doc.rust-lang.org/cargo/): `cargo build --release`
 5. The binary can be found at `/target/release`
-6. (optional) Add the location of the binary to PATH or put the binary to the directory for executable programs (e.g. `/usr/local/bin`).
+6. (optional) Add the location of the binary to PATH or put the binary to the directory for executable programs (e.g., `/usr/local/bin`).
 
 ### Run Unikernel with VirtioFS support
 
-1. Prepare a filesystem for the guest. For instance, create a directory within `/tmp`, which will serve as the mountable directory within the guest, e.g. execute `mkdir /tmp/guestfs`
-1. Start the VirtioFS daemon and export the current working directory to the guest: `virtiofsd --socket-path=./tmp/vhostqemu --shared-dir=./tmp/guestfs`
-1. Give non-root-users access to the socket: `sudo chmod 777 /tmp/vhostqemu`
-1. Start the application, e.g. the following will execute the RustyHermit demo: `qemu-system-x86_64 -enable-kvm -cpu host -display none -smp 1 -m 256M -serial stdio -kernel loader/target/x86_64-unknown-hermit-loader/debug/rusty-loader -initrd target/x86_64-unknown-hermit/debug/rusty_demo -chardev socket,id=char0,path=/tmp/vhostqemu -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=root -object memory-backend-file,id=mem,size=256M,mem-path=/dev/shm,share=on -numa node,memdev=mem`
+1. Prepare a filesystem for the guest. For instance, create a directory within `/tmp`, which will serve as the mountable directory within the guest, e.g., execute `mkdir /tmp/guestfs`
+2. Start the VirtioFS daemon and export the current working directory to the guest: `virtiofsd --socket-path=/tmp/vhostqemu --shared-dir=/tmp/guestfs`
+
+In a new terminal (Do not close the previous terminal!):
+
+3. Give non-root-users access to the socket: `sudo chmod 777 /tmp/vhostqemu`
+4. Start the application with VirtioFS, e.g., the following will execute the RustyHermit demo: 
+```sh
+qemu-system-x86_64 -cpu host \
+    -enable-kvm \
+    -display none \
+    -smp 1 \
+    -m 256M \
+    -serial stdio \
+    -kernel loader/target/x86_64/debug/rusty-loader \
+    -initrd hermit-rs/target/x86_64-unknown-hermit/release/rusty_demo \
+    -chardev socket,id=char0,path=/tmp/vhostqemu \
+    -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=root \
+    -object memory-backend-file,id=mem,size=256M,mem-path=/dev/shm,share=on \
+    -numa node,memdev=mem
+```
 
 These commands mount the host directory `/tmp/guestfs` in the guest as `/root`. Per default `/root` is the working directory of RustyHermit. The working directory can changed by setting the environment variable `HERMIT_WD` before compiling RustyHermit. In addition, the tag `root` in argument list of Qemu specifies the path within the guest.
 
