@@ -86,7 +86,7 @@ For instance, the following command sets the IP address to `10.0.5.100`.
 $ HERMIT_IP="10.0.5.100" cargo build -Z build-std=std,core,alloc,panic_abort --target x86_64-unknown-hermit
 ```
 
-Per default, Hermit's (static) network interface uses `9.9.9.9` (Quad9) and `1.1.1.1` (Cloudflare) as DNS servers.
+Per default, Hermit's network interface uses `9.9.9.9` (Quad9) and `1.1.1.1` (Cloudflare) as DNS servers.
 The default configuration could be overloaded at compile time by the environment variables HERMIT_DNS1 and HERMIT_DNS2.
 For instance, the following command sets the DNS servers to `8.8.8.8` and `8.8.4.4`.
 
