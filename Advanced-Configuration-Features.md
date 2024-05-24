@@ -86,6 +86,14 @@ For instance, the following command sets the IP address to `10.0.5.100`.
 $ HERMIT_IP="10.0.5.100" cargo build -Z build-std=std,core,alloc,panic_abort --target x86_64-unknown-hermit
 ```
 
+Per default, Hermit's (static) network interface uses `9.9.9.9` (Quad9) and `1.1.1.1` (Cloudflare) as DNS servers.
+The default configuration could be overloaded at compile time by the environment variables HERMIT_DNS1 and HERMIT_DNS2.
+For instance, the following command sets the DNS servers to `8.8.8.8` and `8.8.4.4`.
+
+```sh
+$ HERMIT_DNS1="8.8.8.8" HERMIT_DNS2="8.8.4.4" cargo build -Z build-std=std,core,alloc,panic_abort --target x86_64-unknown-hermit --features hermit/dns,hermit/tcp
+```
+
 Currently, RustyHermit does only support network interfaces through [virtio](https://www.redhat.com/en/blog/introduction-virtio-networking-and-vhost-net).
 To use it, you have to start RustyHermit in Qemu with following command:
 
