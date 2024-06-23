@@ -4,5 +4,5 @@
 * [Building your own applications](https://github.com/hermit-os/hermit-rs/wiki/Building-your-own-applications)
 * [Running HermitOS](https://github.com/hermit-os/hermit-rs/wiki/Running-HermitOS)
 * [Advanced Configuration Features](https://github.com/hermit-os/hermit-rs/wiki/Advanced-Configuration-Features)
-* [RustyHermit on K8S](https://github.com/hermit-os/hermit-rs/wiki/RustyHermit-on-K8S)
+* [HermitOS on K8S](https://github.com/hermit-os/hermit-rs/wiki/HermitOS-on-K8S)
 * [Toubleshooting](https://github.com/hermit-os/hermit-rs/wiki/Troubleshooting)
