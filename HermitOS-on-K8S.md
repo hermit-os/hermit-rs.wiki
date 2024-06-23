@@ -1,5 +1,5 @@
 With the support of [KubeVirt](https://kubevirt.io), RustyHermit is able to run on [Kubernetes](https://kubernetes.io), also known as K8S.
-The following steps show how to deploy our [small web server](https://github.com/hermitcore/rusty-hermit/tree/master/examples/httpd) on a K8S cluster.
+The following steps show how to deploy our [small web server](https://github.com/hermit-os/hermit-rs/tree/master/examples/httpd) on a K8S cluster.
 
 At first, we have to build the server. The support of DHCP must be activated and also the activation of VGA is useful to debug log messages. Consequently, `httpd` should be created with the command `cargo build --manifest-path examples/httpd/Cargo.toml --no-default-features --features pci,acpi,smoltcp,vga,dhcpv4`.
 
@@ -83,5 +83,4 @@ metadata:
        image: url_to_the_container_registry:latest
 ```
 
-If you want to see a real-life example, take a look at the configuration of the [GitLab CI Pipeline](https://github.com/hermitcore/rusty-hermit/blob/master/.gitlab-ci.yml), which builds the container disk and deploys the service with the configuration file [httpd.yml](https://github.com/hermitcore/rusty-hermit/blob/master/k8s/httpd.yml).
-The simple demo server is available at [https://rusty-hermit.k8s.eonerc.rwth-aachen.de](https://rusty-hermit.k8s.eonerc.rwth-aachen.de).
+If you want to see a real-life example, take a look at the configuration of the [GitLab CI Pipeline](https://github.com/hermit-os/rusty-hermit/blob/master/.gitlab-ci.yml), which builds the container disk and deploys the service with the configuration file [httpd.yml](https://github.com/hermit-os/hermit-rs/blob/master/k8s/httpd.yml).
