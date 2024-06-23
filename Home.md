@@ -8,8 +8,8 @@ The kernel is able to run [Rust](https://github.com/hermitcore/rusty-hermit) app
 
 The repository contains following directories and submodules:
 
-1. _demo_ is a small demo application based on the data-parallelism library [Rayon](https://github.com/rayon-rs/rayon)
+1. _examples_ provides some basic examples to use HermitOS
 2. _hermit-abi_ contains the platform APIs and builds the interface between library operating system and the application
 3. _hermit_ contains a crate to automate the build process of the library operating systems
 4. _kernel_ is the kernel itself
-6. _examples_ provides some basic examples to use HermitOS
+5. _benches_ provides some basic benchmarks
