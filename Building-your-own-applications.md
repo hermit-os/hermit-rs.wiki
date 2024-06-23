@@ -1,5 +1,5 @@
 To give you an example on how to build your application with HermitOS, lets create a new cargo project:
-A more comprehensive version of the example project is published at [rusty-demo](https://github.com/hermitcore/rusty-demo).
+A more comprehensive version of the example project is published at [rusty-demo](https://github.com/hermit-os/hermit-rs-template).
 
 ```sh
 cargo new hello_world
