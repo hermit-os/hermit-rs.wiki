@@ -9,29 +9,28 @@ Please install the hypervisor as follows:
 cargo +nightly install uhyve --locked
 ```
 
-Afterwards, your are able to start RustyHermit applications within our hypervisor:
+Afterwards, your are able to start HermitOS applications within our hypervisor:
 
 ```sh
 uhyve target/x86_64-unknown-hermit/debug/hello_world
 ```
 
-More details can be found in the [uhyve README](https://github.com/hermitcore/uhyve).
+More details can be found in the [uhyve README](https://github.com/hermit-os/uhyve).
 
 ## Using Qemu as Hypervisor
 
 It is also possible to run RustyHermit within [Qemu](https://www.qemu.org).
-RustyHermit produces 64-bit binaries, but Qemu's x86 emulation cannot boot them directly.
-Therefore, the loader [rusty-loader](https://github.com/hermitcore/rusty-loader) is required to boot the application.
-To build the loader, the assembler [nasm](https://www.nasm.us) is required.
+HermitOS produces 64-bit binaries, but Qemu's x86 emulation cannot boot them directly.
+Therefore, the [loader](https://github.com/hermit-os/loader) is required to boot the application.
 After the installation, the loader can be build as follows.
 
 ```bash
-git clone https://github.com/hermitcore/rusty-loader.git
-cd rusty-loader
+git clone https://github.com/hermit-os/loader.git
+cd loader
 cargo xtask build --arch x86_64
 ```
 
-Afterwards, the loader is stored in `target/x86_64-unknown-hermit-loader/debug/` as `rusty-loader`.
+Afterwards, the loader is stored in `target/x86_64-unknown-hermit-loader/debug/` as `loader`.
 As final step, the unikernel application `app` can be booted with following command:
 
 ```bash
