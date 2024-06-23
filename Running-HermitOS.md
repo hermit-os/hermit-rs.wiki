@@ -1,4 +1,4 @@
-RustyHermit binaries can be run on either uhyve or qemu.
+HermitOS binaries can be run on either uhyve or qemu.
 
 ## Using uhyve as Hypervisor
 
