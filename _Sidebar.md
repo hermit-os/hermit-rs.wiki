@@ -5,4 +5,3 @@
 * [Running HermitOS](https://github.com/hermit-os/hermit-rs/wiki/Running-HermitOS)
 * [Advanced Configuration Features](https://github.com/hermit-os/hermit-rs/wiki/Advanced-Configuration-Features)
 * [HermitOS on K8S](https://github.com/hermit-os/hermit-rs/wiki/HermitOS-on-K8S)
-* [Toubleshooting](https://github.com/hermit-os/hermit-rs/wiki/Troubleshooting)
