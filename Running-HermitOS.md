@@ -2,7 +2,7 @@ HermitOS binaries can be run on either uhyve or qemu.
 
 ## Using uhyve as Hypervisor
 
-RustyHermit can run within our own hypervisor [*uhyve*](https://github.com/hermitcore/uhyve) , which requires [KVM](https://www.linux-kvm.org/) to create a virtual machine.
+RustyHermit can run within our own hypervisor [*uhyve*](https://github.com/hermitcore/uhyve), which requires [KVM](https://www.linux-kvm.org/) to create a virtual machine.
 Please install the hypervisor as follows:
 
 ```sh
@@ -22,19 +22,11 @@ More details can be found in the [uhyve README](https://github.com/hermit-os/uhy
 It is also possible to run RustyHermit within [Qemu](https://www.qemu.org).
 HermitOS produces 64-bit binaries, but Qemu's x86 emulation cannot boot them directly.
 Therefore, the [loader](https://github.com/hermit-os/loader) is required to boot the application.
-After the installation, the loader can be build as follows.
-
-```bash
-git clone https://github.com/hermit-os/loader.git
-cd loader
-cargo xtask build --arch x86_64
-```
-
-Afterwards, the loader is stored in `target/x86_64-unknown-hermit-loader/debug/` as `loader`.
+Download the loader binary from its [releases page](https://github.com/hermit-os/loader/releases).
 As final step, the unikernel application `app` can be booted with following command:
 
 ```bash
-$ qemu-system-x86_64 -display none -smp 1 -m 64M -serial stdio  -kernel path_to_loader/rusty-loader -initrd path_to_app/app -cpu qemu64,apic,fsgsbase,rdtscp,xsave,fxsr -device isa-debug-exit,iobase=0xf4,iosize=0x04 -enable-kvm
+$ qemu-system-x86_64 -display none -smp 1 -m 64M -serial stdio  -kernel path_to_loader/hermit-loader-x86_64 -initrd path_to_app/app -cpu qemu64,apic,fsgsbase,rdtscp,xsave,fxsr -device isa-debug-exit,iobase=0xf4,iosize=0x04 -enable-kvm
 ```
 
 It is important to enable the processor features _fsgsbase_ and _rdtscp_ because it is a prerequisite to boot RustyHermit.
