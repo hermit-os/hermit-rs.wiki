@@ -17,7 +17,7 @@ Consequently, it is required to **extend** *Cargo.toml* with following lines:
 hermit = "0.9.*"
 ```
 
-To link the application with RustyHermit, declare `hermit_sys` an `external crate` in the main file of your application.
+To link the application with HermitOS, declare `hermit` in the main file of your application.
 
 ```rust
 // src/main.rs
