@@ -14,7 +14,7 @@ Consequently, it is required to **extend** *Cargo.toml* with following lines:
 # Cargo.toml
 
 [target.'cfg(target_os = "hermit")'.dependencies]
-hermit = "0.9.*"
+hermit = "0.11.*"
 ```
 
 To link the application with HermitOS, declare `hermit` in the main file of your application.
